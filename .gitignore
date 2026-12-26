@@ -1,0 +1,10 @@
+target/
+.m2-repo/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.idea/
+*.iml
+.vscode/
+*.log
+.DS_Store

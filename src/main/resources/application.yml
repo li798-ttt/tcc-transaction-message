@@ -1,0 +1,55 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /tcc-message
+
+spring:
+  application:
+    name: crm-tcc-message-service
+  # 数据源配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/crm_tcc_message?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+  # Redis配置
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    database: 0
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 32
+        max-idle: 16
+        min-idle: 4
+        max-wait: 3000ms
+
+# MyBatis-Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.crm.tcc.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: AUTO
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 事务消息自定义配置
+tcc-message:
+  # 消息确认超时时间，单位秒，超时未确认触发回查
+  confirm-timeout: 60
+  # 消息最大重试次数
+  max-retry-count: 5
+  # 重试间隔基数，单位秒，按重试次数指数递增
+  retry-interval-base: 30
+  # 异步线程池配置
+  thread-pool:
+    core-pool-size: 8
+    max-pool-size: 16
+    queue-capacity: 1024
+    keep-alive-seconds: 60
